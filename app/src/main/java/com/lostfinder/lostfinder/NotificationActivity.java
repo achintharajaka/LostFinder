@@ -1,4 +1,4 @@
-package com.s22009967.lostfinder;
+package com.lostfinder;
 
 import android.content.Intent;
 import android.os.Bundle;

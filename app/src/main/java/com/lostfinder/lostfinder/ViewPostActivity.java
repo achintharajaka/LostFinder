@@ -1,4 +1,4 @@
-package com.s22009967.lostfinder;
+package com.lostfinder;
 
 import android.annotation.SuppressLint;
 import android.app.AlertDialog;

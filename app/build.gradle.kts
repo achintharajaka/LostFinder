@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "com.s22009967.lostfinder"
+    namespace = "com.lostfinder"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.s22009967.lostfinder"
+        applicationId = "com.lostfinder"
         minSdk = 28
         targetSdk = 34
         versionCode = 1

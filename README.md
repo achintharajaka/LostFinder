@@ -100,7 +100,7 @@ LostFinder is a native Android application that enables users to:
 LostFinder/
 ├── app/                                  # Main application module
 │   ├── src/main/
-│   │   ├── java/com/s22009967/lostfinder/
+│   │   ├── java/com/lostfinder/
 │   │   │   ├── LoginActivity.java           # User authentication
 │   │   │   ├── SignupActivity.java          # New user registration
 │   │   │   ├── ForgotPasswordActivity.java  # Password recovery
@@ -309,7 +309,7 @@ Before building, you must configure credentials:
 
 ### Project Configuration
 
-- **Namespace**: `com.s22009967.lostfinder`
+- **Namespace**: `com.lostfinder`
 - **Version**: 1.0 (Version Code: 1)
 - **Java Compatibility**: Java 8 source and target
 
@@ -442,6 +442,6 @@ For issues, questions, or contributions, please refer to the Help section within
 
 ---
 
-**Package Name**: `com.s22009967.lostfinder`  
+**Package Name**: `com.lostfinder`  
 **Current Version**: 1.0  
 **Last Updated**: January 2026
