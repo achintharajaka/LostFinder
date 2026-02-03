@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Define image size for media layout -->
+    <dimen name="image_size">150dp</dimen>
+</resources>

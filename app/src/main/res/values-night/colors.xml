@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="change1">#FF000000</color>
+    <color name="change2">#FFFFFFFF</color>
+    <color name="txt">#000000</color>
+    <color name="AlwaysWhite">#FFFFFF</color>
+    <color name="AlwaysBlack">#000000</color>
+    <color name="AlwaysGrey">#8E8E8E</color>
+    <color name="mainBg">#504b4f</color>
+    <color name="mainBg2">#e4660c</color>
+    <color name="main3">#E4843E</color>
+    <color name="dashIco">#FFFFFF</color>
+</resources>

@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".SignupActivity"
+    android:background="@color/mainBg"
+    >
+
+    <TextView
+        android:id="@+id/welcome_text2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-medium"
+        android:shadowColor="@color/change1"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:text="Welcome To LostFinder"
+        android:textColor="#e4660c"
+        android:textSize="30sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.494"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.053" />
+
+    <TextView
+        android:id="@+id/rps_txt_1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-medium"
+        android:text="User Sign Up"
+        android:textColor="@color/change2"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.153" />
+
+    <EditText
+        android:id="@+id/mEmail"
+        android:layout_width="330dp"
+        android:layout_height="48dp"
+        android:background="@drawable/bg_rounded_edit_text"
+        android:hint="           Enter E-mail address"
+        android:inputType="textEmailAddress"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:textColorHint="#808080"
+        android:textColor="@color/txt"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.493"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.204" />
+
+    <EditText
+        android:id="@+id/mPhone"
+        android:layout_width="330dp"
+        android:layout_height="48dp"
+        android:background="@drawable/bg_rounded_edit_text"
+        android:hint="           Enter Phone Number"
+        android:inputType="phone"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:textColorHint="#808080"
+        android:textColor="@color/txt"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.493"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/mEmail"
+        app:layout_constraintVertical_bias="0.03" />
+
+    <EditText
+        android:id="@+id/mFullName"
+        android:layout_width="330dp"
+        android:layout_height="48dp"
+        android:background="@drawable/bg_rounded_edit_text"
+        android:hint="           Enter Your Full Name"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:textColorHint="#808080"
+        android:textColor="@color/txt"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.493"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/mEmail"
+        app:layout_constraintVertical_bias="0.153" />
+
+    <EditText
+        android:id="@+id/mNic"
+        android:layout_width="330dp"
+        android:layout_height="48dp"
+        android:background="@drawable/bg_rounded_edit_text"
+        android:hint="           Enter Your NIC Number"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:textColorHint="#808080"
+        android:textColor="@color/txt"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.493"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/mEmail"
+        app:layout_constraintVertical_bias="0.273" />
+
+    <EditText
+        android:id="@+id/mPassword"
+        android:layout_width="330dp"
+        android:layout_height="48dp"
+        android:background="@drawable/bg_rounded_edit_text"
+        android:hint="           Enter Password"
+        android:inputType="textPassword"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:textColorHint="#808080"
+        android:textColor="@color/txt"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.493"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/mEmail"
+        app:layout_constraintVertical_bias="0.393" />
+
+    <EditText
+        android:id="@+id/mRePassword"
+        android:layout_width="330dp"
+        android:layout_height="48dp"
+        android:background="@drawable/bg_rounded_edit_text"
+        android:hint="           Re Enter Password"
+        android:inputType="textPassword"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:textColorHint="#808080"
+        android:textColor="@color/txt"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.493"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/mEmail"
+        app:layout_constraintVertical_bias="0.513" />
+
+    <TextView
+        android:id="@+id/fpw_txt_2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-medium"
+        android:text="Already have an account?"
+        android:textColor="@color/change2"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.16"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/mPassword"
+        app:layout_constraintVertical_bias="0.624" />
+
+    <Button
+        android:id="@+id/signUpButton2"
+        android:layout_width="280dp"
+        android:layout_height="wrap_content"
+        android:backgroundTint="@color/change2"
+        android:text="Sign Up"
+        android:textColor="@color/change1"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.496"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/mRePassword"
+        app:layout_constraintVertical_bias="0.113" />
+
+
+
+    <Button
+        android:id="@+id/loginpButton2"
+        android:layout_width="280dp"
+        android:layout_height="wrap_content"
+        android:backgroundTint="@color/change2"
+        android:text="Log In"
+        android:textColor="@color/change1"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.496"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/fpw_txt_2"
+        app:layout_constraintVertical_bias="0.258" />
+
+    <ImageView
+        android:id="@+id/eyelogo1"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:alpha="0.5"
+        app:layout_constraintBottom_toBottomOf="@+id/mPassword"
+        app:layout_constraintEnd_toEndOf="@+id/mPassword"
+        app:layout_constraintHorizontal_bias="0.872"
+        app:layout_constraintStart_toStartOf="@+id/mPassword"
+        app:layout_constraintTop_toTopOf="@+id/mPassword"
+        app:layout_constraintVertical_bias="0.459"
+        app:srcCompat="@drawable/png_eye" />
+
+    <ImageView
+        android:id="@+id/eyelogo2"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:alpha="0.5"
+        app:layout_constraintBottom_toBottomOf="@+id/mRePassword"
+        app:layout_constraintEnd_toEndOf="@+id/mRePassword"
+        app:layout_constraintHorizontal_bias="0.865"
+        app:layout_constraintStart_toStartOf="@+id/mRePassword"
+        app:layout_constraintTop_toTopOf="@+id/mRePassword"
+        app:layout_constraintVertical_bias="0.543"
+        app:srcCompat="@drawable/png_eye" />
+
+
+    <ProgressBar
+        android:id="@+id/mProgressBar"
+        style="?android:attr/progressBarStyle"
+        android:layout_width="28dp"
+        android:layout_height="29dp"
+        android:outlineAmbientShadowColor="@color/mainBg2"
+        android:outlineSpotShadowColor="@color/change2"
+        android:visibility="invisible"
+        app:layout_constraintBottom_toTopOf="@+id/fpw_txt_2"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.498"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/signUpButton2"
+        app:layout_constraintVertical_bias="0.433" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,73 @@
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/mainBg"
+    tools:context=".MapsActivity">
+
+    <SearchView
+        android:id="@+id/search_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:iconifiedByDefault="false"
+        android:queryHint="Search for a location..." />
+
+    <fragment
+        android:id="@+id/map"
+        android:name="com.google.android.gms.maps.SupportMapFragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/confirm_button"
+        android:layout_below="@id/search_view"
+        android:layout_marginTop="-1dp"
+        android:layout_marginBottom="9dp" />
+
+    <Button
+        android:id="@+id/confirm_button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Confirm"
+        android:layout_alignParentBottom="true"/>
+
+
+    <Button
+        android:id="@+id/zoom_in_button"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentEnd="true"
+        android:layout_marginStart="352dp"
+        android:layout_marginTop="534dp"
+        android:layout_marginEnd="29dp"
+        android:layout_marginBottom="55dp"
+        android:background="@drawable/ic_zoom_in"
+        android:contentDescription="Zoom In" />
+
+    <Button
+        android:id="@+id/zoom_out_button"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentEnd="true"
+        android:layout_marginStart="352dp"
+        android:layout_marginTop="564dp"
+        android:layout_marginEnd="29dp"
+        android:layout_marginBottom="55dp"
+        android:background="@drawable/ic_zoom_out"
+        android:contentDescription="Zoom Out" />
+
+    <Button
+        android:id="@+id/locate_me_button"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentEnd="true"
+        android:layout_marginStart="352dp"
+        android:layout_marginTop="614dp"
+        android:layout_marginEnd="29dp"
+        android:layout_marginBottom="55dp"
+        android:background="@drawable/ic_locate_me"
+        android:contentDescription="Locate Me" />
+
+</RelativeLayout>

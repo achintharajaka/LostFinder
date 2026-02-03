@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">LostFinder</string>
+    <string name="my_api_key">AIzaSyAuADD7oNWGgaRjgh9gFOjTmwetUkmFuPA</string>
+
+    <string-array name="gender_array">
+        <item>Male</item>
+        <item>Female</item>
+        <item>Other</item>
+    </string-array>
+
+</resources>

@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".SmartSearchActivity"
+    android:background="@color/mainBg"
+    tools:ignore="ExtraText">
+
+    <androidx.appcompat.widget.Toolbar
+        android:layout_width="match_parent"
+        android:layout_height="95dp"
+        android:id="@+id/toolbar"
+        android:background="@color/mainBg2"
+        app:title="Smart Search"
+        app:titleTextColor="@color/AlwaysWhite"
+        app:titleMarginStart="30dp"
+        android:theme="@style/Theme.AppCompat.DayNight.DarkActionBar"
+        app:popupTheme="@style/Theme.AppCompat.DayNight"
+        app:layout_constraintTop_toTopOf="parent"/>
+
+    <ImageView
+        android:id="@+id/notifications"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        app:layout_constraintBottom_toBottomOf="@+id/toolbar"
+        app:layout_constraintEnd_toEndOf="@+id/toolbar"
+        app:layout_constraintHorizontal_bias="0.918"
+        app:layout_constraintStart_toStartOf="@+id/toolbar"
+        app:layout_constraintTop_toTopOf="@+id/toolbar"
+        app:layout_constraintVertical_bias="0.538"
+        app:srcCompat="@drawable/outline_notifications_24" />
+
+    <ImageView
+        android:id="@+id/settings"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        app:layout_constraintBottom_toBottomOf="@+id/toolbar"
+        app:layout_constraintEnd_toEndOf="@+id/toolbar"
+        app:layout_constraintHorizontal_bias="0.758"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/toolbar"
+        app:layout_constraintVertical_bias="0.538"
+        app:srcCompat="@drawable/outline_settings_24" />
+
+    <EditText
+        android:id="@+id/search_bar"
+        android:layout_width="300dp"
+        android:layout_height="40dp"
+        android:background="@drawable/bg_rounded_edit_text"
+        android:drawableLeft="@drawable/ic_search_alternative"
+        android:hint="  Add Keywords..."
+        android:padding="8dp"
+        android:textColor="@color/txt"
+        android:textColorHint="#808080"
+        app:layout_constraintBottom_toTopOf="@+id/back_to_dashboard"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.504"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/toolbar"
+        app:layout_constraintVertical_bias="0.036" />
+
+    <Switch
+        android:id="@+id/switch1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Lost Item "
+        android:textColor="@color/change2"
+        app:layout_constraintBottom_toTopOf="@+id/tvLocation"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.388"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/search_bar"
+        app:layout_constraintVertical_bias="0.076" />
+
+    <TextView
+        android:id="@+id/t2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Found Item"
+        android:textColor="@color/change2"
+        app:layout_constraintBottom_toBottomOf="@+id/switch1"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toEndOf="@+id/switch1"
+        app:layout_constraintTop_toTopOf="@+id/switch1"
+        app:layout_constraintVertical_bias="0.416" />
+
+    <Button
+        android:id="@+id/selectLocationBtn"
+        android:layout_width="120dp"
+        android:layout_height="53dp"
+        android:backgroundTint="@color/change2"
+        android:drawableLeft="@drawable/ic_set_location"
+        android:text="Select Location"
+        android:textAlignment="center"
+        android:textColor="@color/change1"
+        android:textSize="10dp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/selectTimeBtn"
+        app:layout_constraintHorizontal_bias="0.64"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/switch1"
+        app:layout_constraintVertical_bias="0.049" />
+
+    <Button
+        android:id="@+id/selectTimeBtn"
+        android:layout_width="120dp"
+        android:layout_height="53dp"
+        android:backgroundTint="@color/change2"
+        android:drawableLeft="@drawable/baseline_more_time_alternative"
+        android:text="Select Date/Time"
+        android:textAlignment="center"
+        android:textColor="@color/change1"
+        android:textSize="10dp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.498"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/switch1"
+        app:layout_constraintVertical_bias="0.0" />
+
+    <Button
+        android:id="@+id/selectColorBtn"
+        android:layout_width="120dp"
+        android:layout_height="53dp"
+        android:backgroundTint="@color/change2"
+        android:drawableLeft="@drawable/baseline_color_lens_alternative"
+        android:text="Select Main Color"
+        android:textAlignment="center"
+        android:textColor="@color/change1"
+        android:textSize="10dp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.384"
+        app:layout_constraintStart_toEndOf="@+id/selectTimeBtn"
+        app:layout_constraintTop_toBottomOf="@+id/switch1"
+        app:layout_constraintVertical_bias="0.0" />
+
+    <TextView
+        android:id="@+id/tvLocation"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Selected Location"
+        android:textAlignment="center"
+        android:textColor="@color/change2"
+        app:layout_constraintBottom_toTopOf="@+id/tvTimeDate"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.498"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/selectLocationBtn"
+        app:layout_constraintVertical_bias="0.1" />
+
+    <TextView
+        android:id="@+id/tvTimeDate"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Selected Time and Date"
+        android:textAlignment="center"
+        android:textColor="@color/change2"
+        app:layout_constraintBottom_toTopOf="@+id/tvColor"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvLocation"
+        app:layout_constraintVertical_bias="0.071" />
+
+    <TextView
+        android:id="@+id/tvColor"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Selected Color"
+        android:textAlignment="center"
+        android:textColor="@color/change2"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvTimeDate"
+        app:layout_constraintVertical_bias="0.1" />
+
+    <Button
+        android:id="@+id/clickSearchBtn"
+        android:layout_width="220dp"
+        android:layout_height="wrap_content"
+        android:text="Apply Filters and Search"
+        android:textColor="@color/change2"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.214"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvColor"
+        app:layout_constraintVertical_bias="0.017" />
+
+    <Button
+        android:id="@+id/clearBtn"
+        android:layout_width="120dp"
+        android:layout_height="wrap_content"
+        android:backgroundTint="@color/change2"
+        android:text="Clear All"
+        android:textColor="@color/change1"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.133"
+        app:layout_constraintStart_toEndOf="@+id/clickSearchBtn"
+        app:layout_constraintTop_toBottomOf="@+id/tvColor"
+        app:layout_constraintVertical_bias="0.017" />
+
+    <ScrollView
+
+        android:id="@+id/scroll_view"
+        android:layout_width="match_parent"
+        android:layout_height="270dp"
+        android:layout_above="@id/back_to_dashboard"
+        android:layout_weight="1"
+        android:background="@drawable/bg_results"
+        app:layout_constraintBottom_toTopOf="@+id/back_to_dashboard"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/clickSearchBtn"
+        app:layout_constraintVertical_bias="0.035">
+
+        <LinearLayout
+            android:id="@+id/postsLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp"></LinearLayout>
+
+    </ScrollView>
+
+    <Button
+        android:id="@+id/back_to_dashboard"
+        android:layout_width="280dp"
+        android:layout_height="wrap_content"
+        android:text="Back To Dashboard"
+        android:textColor="@color/change2"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.496"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.915" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

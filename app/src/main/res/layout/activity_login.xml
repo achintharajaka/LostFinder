@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".LoginActivity"
+    android:background="@color/mainBg"
+    >
+
+    <TextView
+        android:id="@+id/welcome_text2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-medium"
+        android:shadowColor="@color/change1"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:text="Welcome To LostFinder"
+        android:textColor="#e4660c"
+        android:textSize="30sp"
+        app:layout_constraintBottom_toTopOf="@+id/logo1"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:id="@+id/logo1"
+        android:layout_width="317dp"
+        android:layout_height="314dp"
+        android:layout_marginTop="4dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.171"
+        app:srcCompat="@drawable/png_main_logo" />
+
+    <TextView
+        android:id="@+id/rps_txt_1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-medium"
+        android:text="User Sign In"
+        android:textColor="@color/change2"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/logo1"
+        app:layout_constraintVertical_bias="0.062" />
+
+    <EditText
+        android:background="@drawable/bg_rounded_edit_text"
+        android:id="@+id/mEmail"
+        android:layout_width="330dp"
+        android:layout_height="48dp"
+        android:hint="        Enter E-mail address"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:textColorHint="#808080"
+        android:textColor="@color/txt"
+        android:inputType="textEmailAddress"
+        android:drawableLeft="@drawable/png_user"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.493"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/logo1"
+        app:layout_constraintVertical_bias="0.18" />
+
+
+    <EditText
+        android:background="@drawable/bg_rounded_edit_text"
+        android:id="@+id/mPassword"
+        android:layout_width="330dp"
+        android:layout_height="48dp"
+        android:hint="        Enter Password"
+        android:drawableLeft="@drawable/png_key"
+        android:inputType="textPassword"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:textColorHint="#808080"
+        android:textColor="@color/txt"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.493"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/logo1"
+        app:layout_constraintVertical_bias="0.391" />
+
+    <ImageView
+        android:id="@+id/eyeLogo3"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:alpha="0.5"
+        app:layout_constraintBottom_toBottomOf="@+id/mPassword"
+        app:layout_constraintEnd_toEndOf="@+id/mPassword"
+        app:layout_constraintHorizontal_bias="0.92"
+        app:layout_constraintStart_toStartOf="@+id/mPassword"
+        app:layout_constraintTop_toTopOf="@+id/mPassword"
+        app:layout_constraintVertical_bias="0.531"
+        app:srcCompat="@drawable/png_eye" />
+
+    <Button
+        android:id="@+id/logInBtn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:backgroundTint="@color/change2"
+        android:text="Sign In"
+        android:textColor="@color/change1"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.873"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/mPassword"
+        app:layout_constraintVertical_bias="0.068" />
+
+    <TextView
+        android:id="@+id/forgotpw_txt"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:clickable="true"
+        android:fontFamily="sans-serif-medium"
+        android:text="Forgot Password? Click Here"
+        android:textColor="#FFE4660C"
+        android:textSize="6pt"
+        android:textStyle="bold|italic"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.17"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/mPassword"
+        app:layout_constraintVertical_bias="0.131" />
+
+    <ProgressBar
+        android:id="@+id/mProgressBar2"
+        style="?android:attr/progressBarStyle"
+        android:layout_width="28dp"
+        android:layout_height="29dp"
+        android:layout_marginBottom="16dp"
+        android:outlineAmbientShadowColor="@color/mainBg2"
+        android:outlineSpotShadowColor="@color/change2"
+        android:visibility="invisible"
+        app:layout_constraintBottom_toTopOf="@+id/fpw_txt_2"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.498"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/logInBtn"
+        app:layout_constraintVertical_bias="0.653" />
+
+    <TextView
+        android:id="@+id/fpw_txt_2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="84dp"
+        android:fontFamily="sans-serif-medium"
+        android:text="No Account?"
+        android:textColor="@color/change2"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.112"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/forgotpw_txt"
+        app:layout_constraintVertical_bias="1.0" />
+
+    <Button
+        android:id="@+id/signUpBtn1"
+        android:layout_width="280dp"
+        android:layout_height="wrap_content"
+        android:backgroundTint="@color/change2"
+        android:text="Sign Up"
+        android:textColor="@color/change1"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.496"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/fpw_txt_2"
+        app:layout_constraintVertical_bias="0.25" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,15 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Base.Theme.LostFinder" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/mainBg2</item>
+        <item name="colorPrimaryVariant">@color/mainBg2</item>
+        <item name="colorOnPrimary">@color/change2</item>
+
+        <item name="colorSecondary">@color/mainBg2</item>
+        <item name="colorSecondaryVariant">@color/mainBg2</item>
+        <item name="colorOnSecondary">@color/change2</item>
+
+        <item name="android:statusBarColor">@color/mainBg</item>
+
+    </style>
+</resources>
