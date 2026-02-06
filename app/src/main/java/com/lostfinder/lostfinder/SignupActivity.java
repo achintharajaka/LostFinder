@@ -118,6 +118,7 @@ public class SignupActivity extends AppCompatActivity {
                         return;
                     }
                 } catch (NumberFormatException e) {
+                    Log.e(TAG, "Invalid phone number format", e);
                     mPhone.setError("Invalid Phone Number");
                     return;
                 }
@@ -151,56 +152,64 @@ public class SignupActivity extends AppCompatActivity {
                 mProgressBar.setVisibility(View.VISIBLE);
 
                 // Create user with email and password
-                fAuth.createUserWithEmailAndPassword(email, password).addOnCompleteListener(new OnCompleteListener<AuthResult>() {
-                    @Override
-                    public void onComplete(@NonNull Task<AuthResult> task) {
-                        if (task.isSuccessful()) {
-                            // Send verification email
-                            FirebaseUser verifyUser = fAuth.getCurrentUser();
-                            verifyUser.sendEmailVerification().addOnSuccessListener(new OnSuccessListener<Void>() {
-                                @Override
-                                public void onSuccess(Void unused) {
-                                    Toast.makeText(SignupActivity.this, "Verification email has been sent. Please check your inbox and spam.", Toast.LENGTH_SHORT).show();
-                                }
-                            }).addOnFailureListener(new OnFailureListener() {
-                                @Override
-                                public void onFailure(@NonNull Exception e) {
-                                    Log.d(TAG, "onFailure: Email not sent" + e.getMessage());
-                                }
-                            });
+                fAuth.createUserWithEmailAndPassword(email, password)
+                        .addOnCompleteListener(new OnCompleteListener<AuthResult>() {
+                            @Override
+                            public void onComplete(@NonNull Task<AuthResult> task) {
+                                if (task.isSuccessful()) {
+                                    // Send verification email
+                                    FirebaseUser verifyUser = fAuth.getCurrentUser();
+                                    verifyUser.sendEmailVerification()
+                                            .addOnSuccessListener(new OnSuccessListener<Void>() {
+                                                @Override
+                                                public void onSuccess(Void unused) {
+                                                    Toast.makeText(SignupActivity.this,
+                                                            "Verification email has been sent. Please check your inbox and spam.",
+                                                            Toast.LENGTH_SHORT).show();
+                                                }
+                                            }).addOnFailureListener(new OnFailureListener() {
+                                                @Override
+                                                public void onFailure(@NonNull Exception e) {
+                                                    Log.d(TAG, "onFailure: Email not sent" + e.getMessage());
+                                                }
+                                            });
 
-                            // Show success message
-                            Toast.makeText(SignupActivity.this, "Signup Successful. Click help icon on status bar to view app guide video", Toast.LENGTH_SHORT).show();
+                                    // Show success message
+                                    Toast.makeText(SignupActivity.this,
+                                            "Signup Successful. Click help icon on status bar to view app guide video",
+                                            Toast.LENGTH_SHORT).show();
 
-                            // Get user ID and create user profile in Firestore
-                            userID = fAuth.getCurrentUser().getUid();
-                            DocumentReference documentReference = fStore.collection("users").document(userID);
-                            Map<String, Object> user = new HashMap<>();
-                            user.put("fName", fullName);
-                            user.put("email", email);
-                            user.put("phone", phone);
-                            user.put("nid", nID);
-                            documentReference.set(user).addOnSuccessListener(new OnSuccessListener<Void>() {
-                                @Override
-                                public void onSuccess(Void aVoid) {
-                                    Log.d(TAG, "onSuccess: User profile is created for " + userID);
-                                }
-                            }).addOnFailureListener(new OnFailureListener() {
-                                @Override
-                                public void onFailure(@NonNull Exception e) {
-                                    Log.d(TAG, "onFailure: " + e.toString());
-                                }
-                            });
+                                    // Get user ID and create user profile in Firestore
+                                    userID = fAuth.getCurrentUser().getUid();
+                                    DocumentReference documentReference = fStore.collection("users").document(userID);
+                                    Map<String, Object> user = new HashMap<>();
+                                    user.put("fName", fullName);
+                                    user.put("email", email);
+                                    user.put("phone", phone);
+                                    user.put("nid", nID);
+                                    documentReference.set(user).addOnSuccessListener(new OnSuccessListener<Void>() {
+                                        @Override
+                                        public void onSuccess(Void aVoid) {
+                                            Log.d(TAG, "onSuccess: User profile is created for " + userID);
+                                        }
+                                    }).addOnFailureListener(new OnFailureListener() {
+                                        @Override
+                                        public void onFailure(@NonNull Exception e) {
+                                            Log.d(TAG, "onFailure: " + e.toString());
+                                        }
+                                    });
 
-                            // Navigate to main activity
-                            startActivity(new Intent(getApplicationContext(), LoginActivity.class));
-                        } else {
-                            // Show failure message
-                            Toast.makeText(SignupActivity.this, "Please Retry: " + task.getException().getMessage(), Toast.LENGTH_SHORT).show();
-                            mProgressBar.setVisibility(View.GONE);
-                        }
-                    }
-                });
+                                    // Navigate to main activity
+                                    startActivity(new Intent(getApplicationContext(), LoginActivity.class));
+                                } else {
+                                    // Show failure message
+                                    Toast.makeText(SignupActivity.this,
+                                            "Please Retry: " + task.getException().getMessage(), Toast.LENGTH_SHORT)
+                                            .show();
+                                    mProgressBar.setVisibility(View.GONE);
+                                }
+                            }
+                        });
             }
         });
     }
@@ -208,7 +217,8 @@ public class SignupActivity extends AppCompatActivity {
     // Toggle password visibility
     private void togglePasswordVisibility(EditText editText) {
         // Check if password is currently visible
-        boolean isPasswordVisible = editText.getTransformationMethod() instanceof android.text.method.HideReturnsTransformationMethod;
+        boolean isPasswordVisible = editText
+                .getTransformationMethod() instanceof android.text.method.HideReturnsTransformationMethod;
 
         // Toggle password visibility
         if (isPasswordVisible) {

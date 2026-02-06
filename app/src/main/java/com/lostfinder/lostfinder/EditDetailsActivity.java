@@ -84,13 +84,16 @@ public class EditDetailsActivity extends AppCompatActivity {
         preloadUserData();
 
         // Handle notifications button click
-        notificationsBtn.setOnClickListener(view -> startActivity(new Intent(EditDetailsActivity.this, NotificationActivity.class)));
+        notificationsBtn.setOnClickListener(
+                view -> startActivity(new Intent(EditDetailsActivity.this, NotificationActivity.class)));
 
         // Handle back to view button click
-        backToViewBtn.setOnClickListener(view -> startActivity(new Intent(EditDetailsActivity.this, ViewDetailsActivity.class)));
+        backToViewBtn.setOnClickListener(
+                view -> startActivity(new Intent(EditDetailsActivity.this, ViewDetailsActivity.class)));
 
         // Handle back to settings button click
-        settingsBtn.setOnClickListener(view -> startActivity(new Intent(EditDetailsActivity.this, SettingsActivity.class)));
+        settingsBtn.setOnClickListener(
+                view -> startActivity(new Intent(EditDetailsActivity.this, SettingsActivity.class)));
 
         // Handle profile picture click to open gallery
         profilePic.setOnClickListener(v -> {
@@ -161,7 +164,8 @@ public class EditDetailsActivity extends AppCompatActivity {
                     genderSpinner.setSelection(position);
                 }
             }
-        }).addOnFailureListener(e -> Toast.makeText(EditDetailsActivity.this, "Failed to load user data", Toast.LENGTH_SHORT).show());
+        }).addOnFailureListener(
+                e -> Toast.makeText(EditDetailsActivity.this, "Failed to load user data", Toast.LENGTH_SHORT).show());
     }
 
     // Update user details in Firestore
@@ -181,15 +185,19 @@ public class EditDetailsActivity extends AppCompatActivity {
 
         fStore.collection("users").document(userId)
                 .update(userDetails)
-                .addOnSuccessListener(aVoid -> Toast.makeText(EditDetailsActivity.this, "Details updated successfully", Toast.LENGTH_SHORT).show())
-                .addOnFailureListener(e -> Toast.makeText(EditDetailsActivity.this, "Failed to update details", Toast.LENGTH_SHORT).show());
+                .addOnSuccessListener(aVoid -> Toast
+                        .makeText(EditDetailsActivity.this, "Details updated successfully", Toast.LENGTH_SHORT).show())
+                .addOnFailureListener(e -> Toast
+                        .makeText(EditDetailsActivity.this, "Failed to update details", Toast.LENGTH_SHORT).show());
     }
 
     // Load profile picture from Firebase Storage
     private void loadProfilePicture() {
         StorageReference profileRef = storageReference.child("users/" + userId + "/profile.jpg");
         profileRef.getDownloadUrl().addOnSuccessListener(uri -> Picasso.get().load(uri).into(profilePic))
-                .addOnFailureListener(e -> Toast.makeText(EditDetailsActivity.this, "Profile Picture Receive Error", Toast.LENGTH_SHORT).show());
+                .addOnFailureListener(e -> Toast
+                        .makeText(EditDetailsActivity.this, "Profile Picture Receive Error", Toast.LENGTH_SHORT)
+                        .show());
     }
 
     // Handle result from selecting image from gallery
@@ -210,8 +218,12 @@ public class EditDetailsActivity extends AppCompatActivity {
     // Upload selected image to Firebase Storage
     private void uploadImageToFirebase(Uri imageUri) {
         StorageReference fileRef = storageReference.child("users/" + userId + "/profile.jpg");
-        fileRef.putFile(imageUri).addOnSuccessListener(taskSnapshot -> fileRef.getDownloadUrl().addOnSuccessListener(uri -> Picasso.get().load(uri).into(profilePic)))
-                .addOnFailureListener(e -> Toast.makeText(EditDetailsActivity.this, "Profile Picture Upload Failed", Toast.LENGTH_SHORT).show());
+        fileRef.putFile(imageUri)
+                .addOnSuccessListener(taskSnapshot -> fileRef.getDownloadUrl()
+                        .addOnSuccessListener(uri -> Picasso.get().load(uri).into(profilePic)))
+                .addOnFailureListener(e -> Toast
+                        .makeText(EditDetailsActivity.this, "Profile Picture Upload Failed", Toast.LENGTH_SHORT)
+                        .show());
     }
 
     // Show DatePicker dialog
@@ -226,12 +238,9 @@ public class EditDetailsActivity extends AppCompatActivity {
                 datePickerListener,
                 year,
                 month,
-                dayOfMonth
-        );
+                dayOfMonth);
         datePickerDialog.show();
     }
-
-
 
     // Open Google Maps activity for selecting location
     private void openMapForLocation() {
@@ -252,7 +261,7 @@ public class EditDetailsActivity extends AppCompatActivity {
                 locationTextView.setText("Address not found");
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            android.util.Log.e("EditDetailsActivity", "Geocoding failed", e);
             locationTextView.setText("Error getting address");
         }
     }

@@ -118,9 +118,15 @@ public class MapsActivity extends AppCompatActivity implements OnMapReadyCallbac
         locateMeButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (ActivityCompat.checkSelfPermission(MapsActivity.this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED &&
-                        ActivityCompat.checkSelfPermission(MapsActivity.this, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-                    ActivityCompat.requestPermissions(MapsActivity.this, new String[]{Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION}, LOCATION_PERMISSION_REQUEST_CODE);
+                if (ActivityCompat.checkSelfPermission(MapsActivity.this,
+                        Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED &&
+                        ActivityCompat.checkSelfPermission(MapsActivity.this,
+                                Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+                    ActivityCompat
+                            .requestPermissions(MapsActivity.this,
+                                    new String[] { Manifest.permission.ACCESS_FINE_LOCATION,
+                                            Manifest.permission.ACCESS_COARSE_LOCATION },
+                                    LOCATION_PERMISSION_REQUEST_CODE);
                 } else {
                     getLastKnownLocation();
                 }
@@ -150,16 +156,20 @@ public class MapsActivity extends AppCompatActivity implements OnMapReadyCallbac
         });
 
         // Request location permissions if not already granted
-        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED &&
-                ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-            ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, LOCATION_PERMISSION_REQUEST_CODE);
+        if (ActivityCompat.checkSelfPermission(this,
+                Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED &&
+                ActivityCompat.checkSelfPermission(this,
+                        Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(this, new String[] { Manifest.permission.ACCESS_FINE_LOCATION },
+                    LOCATION_PERMISSION_REQUEST_CODE);
         } else {
             getLastKnownLocation();
         }
     }
 
     @Override
-    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions,
+            @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
         // Handle location permission request result
         if (requestCode == LOCATION_PERMISSION_REQUEST_CODE) {
@@ -189,9 +199,11 @@ public class MapsActivity extends AppCompatActivity implements OnMapReadyCallbac
                             Toast.makeText(this, "Location not found", Toast.LENGTH_SHORT).show();
                         }
                     })
-                    .addOnFailureListener(e -> Toast.makeText(this, "Failed to get location", Toast.LENGTH_SHORT).show());
+                    .addOnFailureListener(
+                            e -> Toast.makeText(this, "Failed to get location", Toast.LENGTH_SHORT).show());
         } catch (SecurityException e) {
-            e.printStackTrace();
+            android.util.Log.e("MapsActivity", "SecurityException: Location permission missing", e);
+            Toast.makeText(this, "Location permission is required to use this feature", Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -247,7 +259,9 @@ public class MapsActivity extends AppCompatActivity implements OnMapReadyCallbac
             for (AutocompletePrediction prediction : response.getAutocompletePredictions()) {
                 // Fetch the place details using place ID
                 String placeId = prediction.getPlaceId();
-                placesClient.fetchPlace(com.google.android.libraries.places.api.net.FetchPlaceRequest.builder(placeId, Arrays.asList(Place.Field.LAT_LNG)).build())
+                placesClient
+                        .fetchPlace(com.google.android.libraries.places.api.net.FetchPlaceRequest
+                                .builder(placeId, Arrays.asList(Place.Field.LAT_LNG)).build())
                         .addOnSuccessListener(fetchPlaceResponse -> {
                             // Handle place details result
                             Place place = fetchPlaceResponse.getPlace();
@@ -263,7 +277,8 @@ public class MapsActivity extends AppCompatActivity implements OnMapReadyCallbac
                         })
                         .addOnFailureListener(exception -> {
                             // Handle failure to fetch place details
-                            Toast.makeText(this, "Location not found: " + exception.getMessage(), Toast.LENGTH_SHORT).show();
+                            Toast.makeText(this, "Location not found: " + exception.getMessage(), Toast.LENGTH_SHORT)
+                                    .show();
                         });
                 break;
             }
