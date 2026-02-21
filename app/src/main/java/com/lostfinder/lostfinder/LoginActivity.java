@@ -28,7 +28,6 @@ public class LoginActivity extends AppCompatActivity {
     Button signUpBtn, logInBtn;
     TextView forgotPw;
     ProgressBar mProgressBar;
-    ImageView mEyeLogo3;
     ConstraintLayout x;
 
     // Firebase authentication instance
@@ -46,7 +45,6 @@ public class LoginActivity extends AppCompatActivity {
         signUpBtn = findViewById(R.id.signUpBtn1);
         forgotPw = findViewById(R.id.forgotpw_txt);
         mProgressBar = findViewById(R.id.mProgressBar2);
-        mEyeLogo3 = findViewById(R.id.eyeLogo3);
 
         // Initialize Firebase authentication instance
         fAuth = FirebaseAuth.getInstance();
@@ -57,19 +55,13 @@ public class LoginActivity extends AppCompatActivity {
             finish(); // Finish MainActivity to prevent going back to it on pressing back button
         }
 
-        // Set click listener for eye logo to toggle password visibility
-        mEyeLogo3.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                togglePasswordVisibility(mPassword);
-            }
-        });
-
         // Click listener for sign up button to navigate to sign up activity
         signUpBtn.setOnClickListener(view -> startActivity(new Intent(LoginActivity.this, SignupActivity.class)));
 
-        // Click listener for forgot password text to navigate to forgot password activity
-        forgotPw.setOnClickListener(view -> startActivity(new Intent(LoginActivity.this, ForgotPasswordActivity.class)));
+        // Click listener for forgot password text to navigate to forgot password
+        // activity
+        forgotPw.setOnClickListener(
+                view -> startActivity(new Intent(LoginActivity.this, ForgotPasswordActivity.class)));
 
         // Click listener for login button
         logInBtn.setOnClickListener(new View.OnClickListener() {
@@ -116,36 +108,23 @@ public class LoginActivity extends AppCompatActivity {
                     // Check if the user's email is verified
                     FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
                     if (user != null && user.isEmailVerified()) {
-                        // If login successful and email is verified, show success message and navigate to dashboard activity
+                        // If login successful and email is verified, show success message and navigate
+                        // to dashboard activity
                         Toast.makeText(LoginActivity.this, "Login Successful", Toast.LENGTH_SHORT).show();
                         startActivity(new Intent(getApplicationContext(), DashboardActivity.class));
                         finish(); // Finish MainActivity to prevent going back to it on pressing back button
                     } else {
                         // If email is not verified, prompt the user to verify their email
-                        Toast.makeText(LoginActivity.this, "Please verify your email before logging in.", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(LoginActivity.this, "Please verify your email before logging in.",
+                                Toast.LENGTH_SHORT).show();
                     }
                 } else {
                     // If login unsuccessful, show error message
-                    Toast.makeText(LoginActivity.this, "Entered Details Incorrect: " + task.getException().getMessage(), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(LoginActivity.this, "Entered Details Incorrect: " + task.getException().getMessage(),
+                            Toast.LENGTH_SHORT).show();
                 }
             }
         });
     }
 
-    // Toggle Password Visibility
-    private void togglePasswordVisibility(EditText editText) {
-        // Check if password is currently visible
-        boolean isPasswordVisible = editText.getTransformationMethod() instanceof android.text.method.HideReturnsTransformationMethod;
-
-        // Toggle password visibility
-        if (isPasswordVisible) {
-            // If password is visible, hide it
-            editText.setTransformationMethod(android.text.method.PasswordTransformationMethod.getInstance());
-            editText.setSelection(editText.getText().length()); // Maintain cursor position
-        } else {
-            // If password is hidden, show it
-            editText.setTransformationMethod(android.text.method.HideReturnsTransformationMethod.getInstance());
-            editText.setSelection(editText.getText().length()); // Maintain cursor position
-        }
-    }
 }

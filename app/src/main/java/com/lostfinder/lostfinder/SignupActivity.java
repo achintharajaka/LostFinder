@@ -49,10 +49,6 @@ public class SignupActivity extends AppCompatActivity {
     // Progress bar to indicate loading state
     ProgressBar mProgressBar;
 
-    // ImageView for password visibility toggle
-    ImageView mEyeLogo1;
-    ImageView mEyeLogo2;
-
     // Firebase Firestore instance
     FirebaseFirestore fStore;
 
@@ -73,8 +69,6 @@ public class SignupActivity extends AppCompatActivity {
         mPassword = findViewById(R.id.mPassword);
         mRePassword = findViewById(R.id.mRePassword);
         signUpBtn = findViewById(R.id.signUpButton2);
-        mEyeLogo1 = findViewById(R.id.eyelogo1);
-        mEyeLogo2 = findViewById(R.id.eyelogo2);
         mProgressBar = findViewById(R.id.mProgressBar);
 
         // Initialize Firebase Auth and Firestore
@@ -83,10 +77,6 @@ public class SignupActivity extends AppCompatActivity {
 
         // Navigate to login activity
         loginBtn.setOnClickListener(view -> startActivity(new Intent(SignupActivity.this, LoginActivity.class)));
-
-        // Set click listeners for eye logos to toggle password visibility
-        mEyeLogo1.setOnClickListener(v -> togglePasswordVisibility(mPassword));
-        mEyeLogo2.setOnClickListener(v -> togglePasswordVisibility(mRePassword));
 
         // Handle sign up button click
         signUpBtn.setOnClickListener(new View.OnClickListener() {
@@ -203,8 +193,10 @@ public class SignupActivity extends AppCompatActivity {
                                     startActivity(new Intent(getApplicationContext(), LoginActivity.class));
                                 } else {
                                     // Show failure message
+                                    Exception eObj = task.getException();
+                                    String errorMsg = eObj != null ? eObj.getMessage() : "Unknown error occurred";
                                     Toast.makeText(SignupActivity.this,
-                                            "Please Retry: " + task.getException().getMessage(), Toast.LENGTH_SHORT)
+                                            "Please Retry: " + errorMsg, Toast.LENGTH_SHORT)
                                             .show();
                                     mProgressBar.setVisibility(View.GONE);
                                 }
@@ -214,21 +206,4 @@ public class SignupActivity extends AppCompatActivity {
         });
     }
 
-    // Toggle password visibility
-    private void togglePasswordVisibility(EditText editText) {
-        // Check if password is currently visible
-        boolean isPasswordVisible = editText
-                .getTransformationMethod() instanceof android.text.method.HideReturnsTransformationMethod;
-
-        // Toggle password visibility
-        if (isPasswordVisible) {
-            // If password is visible, hide it
-            editText.setTransformationMethod(android.text.method.PasswordTransformationMethod.getInstance());
-            editText.setSelection(editText.getText().length()); // Maintain cursor position
-        } else {
-            // If password is hidden, show it
-            editText.setTransformationMethod(android.text.method.HideReturnsTransformationMethod.getInstance());
-            editText.setSelection(editText.getText().length()); // Maintain cursor position
-        }
-    }
 }
