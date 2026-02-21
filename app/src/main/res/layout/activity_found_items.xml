@@ -8,41 +8,37 @@
     android:background="@color/mainBg"
     tools:ignore="ExtraText">
 
-    <androidx.appcompat.widget.Toolbar
+    <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="95dp"
+        android:layout_height="?attr/actionBarSize"
         android:background="@color/mainBg2"
+        android:elevation="4dp"
         app:title="Found Item Notify"
         app:titleTextColor="@color/AlwaysWhite"
-        app:titleMarginStart="30dp"
         android:theme="@style/Theme.AppCompat.DayNight.DarkActionBar"
         app:popupTheme="@style/Theme.AppCompat.DayNight"
-        app:layout_constraintTop_toTopOf="parent"/>
+        app:layout_constraintTop_toTopOf="parent">
 
-    <ImageView
-        android:id="@+id/notifications"
-        android:layout_width="30dp"
-        android:layout_height="30dp"
-        app:layout_constraintBottom_toBottomOf="@+id/toolbar"
-        app:layout_constraintEnd_toEndOf="@+id/toolbar"
-        app:layout_constraintHorizontal_bias="0.918"
-        app:layout_constraintStart_toStartOf="@+id/toolbar"
-        app:layout_constraintTop_toTopOf="@+id/toolbar"
-        app:layout_constraintVertical_bias="0.538"
-        app:srcCompat="@drawable/outline_notifications_24" />
+        <ImageView
+            android:id="@+id/settings"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="end"
+            android:layout_marginEnd="16dp"
+            app:srcCompat="@drawable/outline_settings_24"
+            app:tint="@color/AlwaysWhite" />
 
-    <ImageView
-        android:id="@+id/settings"
-        android:layout_width="30dp"
-        android:layout_height="30dp"
-        app:layout_constraintBottom_toBottomOf="@+id/toolbar"
-        app:layout_constraintEnd_toEndOf="@+id/toolbar"
-        app:layout_constraintHorizontal_bias="0.758"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/toolbar"
-        app:layout_constraintVertical_bias="0.538"
-        app:srcCompat="@drawable/outline_settings_24" />
+        <ImageView
+            android:id="@+id/notifications"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="end"
+            android:layout_marginEnd="16dp"
+            app:srcCompat="@drawable/outline_notifications_24"
+            app:tint="@color/AlwaysWhite" />
+
+    </com.google.android.material.appbar.MaterialToolbar>
 
     <ScrollView
         android:layout_width="0dp"
@@ -58,46 +54,58 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <EditText
-                android:id="@+id/etTitle"
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@android:drawable/edit_text"
                 android:hint="Add Title...."
-                android:textColor="@color/txt"
-                android:textColorHint="#808080"
-                android:maxLength="100"
-                android:padding="10dp" />
+                app:boxStrokeColor="@color/change2"
+                app:hintTextColor="@color/change2">
 
-            <EditText
-                android:id="@+id/etDescription"
-                android:layout_width="match_parent"
-                android:layout_height="150dp"
-                android:layout_marginTop="16dp"
-                android:background="@android:drawable/edit_text"
-                android:gravity="top"
-                android:hint="Add Description...."
-                android:textColor="@color/txt"
-                android:textColorHint="#808080"
-                android:inputType="textMultiLine"
-                android:maxLength="1000"
-                android:padding="10dp" />
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/txt"
+                    android:maxLength="100" />
+            </com.google.android.material.textfield.TextInputLayout>
 
-            <Button
-                android:id="@+id/btnAddImages"
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:background="@android:drawable/edit_text"
-                android:drawableLeft="@drawable/baseline_add_a_photo"
-                android:gravity="left|center_vertical"
-                android:padding="10dp"
+                android:hint="Add Description...."
+                app:boxStrokeColor="@color/change2"
+                app:hintTextColor="@color/change2">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etDescription"
+                    android:layout_width="match_parent"
+                    android:layout_height="120dp"
+                    android:gravity="top|start"
+                    android:inputType="textMultiLine"
+                    android:textColor="@color/txt"
+                    android:maxLength="1000" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAddImages"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                app:icon="@drawable/baseline_add_a_photo"
+                app:iconGravity="textStart"
+                app:strokeColor="@color/change2"
+                android:textColor="@color/change1"
+                android:gravity="start|center_vertical"
                 android:text="Add Images" />
 
             <HorizontalScrollView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:padding="8dp">
+                android:paddingVertical="8dp">
 
                 <LinearLayout
                     android:id="@+id/linearLayoutImages"
@@ -108,15 +116,17 @@
 
             </HorizontalScrollView>
 
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnAddLocation"
+                style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:background="@android:drawable/edit_text"
-                android:drawableLeft="@drawable/baseline_add_location_alt"
-                android:gravity="left|center_vertical"
-                android:padding="10dp"
+                app:icon="@drawable/baseline_add_location_alt"
+                app:iconGravity="textStart"
+                app:strokeColor="@color/change2"
+                android:textColor="@color/change1"
+                android:gravity="start|center_vertical"
                 android:text="Add Found Location" />
 
             <TextView
@@ -124,18 +134,21 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
+                android:layout_marginStart="8dp"
                 android:text="Location: Not selected"
                 android:textColor="@color/change2" />
 
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnAddTimeDate"
+                style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:background="@android:drawable/edit_text"
-                android:drawableLeft="@drawable/baseline_more_time"
-                android:gravity="left|center_vertical"
-                android:padding="10dp"
+                app:icon="@drawable/baseline_more_time"
+                app:iconGravity="textStart"
+                app:strokeColor="@color/change2"
+                android:textColor="@color/change1"
+                android:gravity="start|center_vertical"
                 android:text="Add Found Time / Date" />
 
             <TextView
@@ -143,18 +156,21 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
+                android:layout_marginStart="8dp"
                 android:text="Date and Time: Not selected"
                 android:textColor="@color/change2" />
 
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnAddColors"
+                style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:background="@android:drawable/edit_text"
-                android:drawableLeft="@drawable/baseline_color_lens"
-                android:gravity="left|center_vertical"
-                android:padding="10dp"
+                app:icon="@drawable/baseline_color_lens"
+                app:iconGravity="textStart"
+                app:strokeColor="@color/change2"
+                android:textColor="@color/change1"
+                android:gravity="start|center_vertical"
                 android:text="Add Main Color of the Item" />
 
             <TextView
@@ -162,48 +178,51 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
+                android:layout_marginStart="8dp"
                 android:text="Color: Not selected"
                 android:textColor="@color/change2" />
 
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnChangeContactDetails"
+                style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:background="@android:drawable/edit_text"
-                android:drawableLeft="@drawable/baseline_contact_phone"
-                android:gravity="left|center_vertical"
-                android:padding="10dp"
+                app:icon="@drawable/baseline_contact_phone"
+                app:iconGravity="textStart"
+                app:strokeColor="@color/change2"
+                android:textColor="@color/change1"
+                android:gravity="start|center_vertical"
                 android:text="Change Your Contact Details" />
 
         </LinearLayout>
     </ScrollView>
 
-    <Button
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/postBtn"
-        android:layout_width="100dp"
+        android:layout_width="200dp"
         android:layout_height="wrap_content"
         android:backgroundTint="@color/change2"
         android:text="Post"
         android:textColor="@color/change1"
         android:textStyle="bold"
+        android:layout_marginVertical="8dp"
+        app:cornerRadius="8dp"
         app:layout_constraintBottom_toTopOf="@+id/back_to_dashboard"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.498"
         app:layout_constraintStart_toStartOf="parent" />
 
-    <Button
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/back_to_dashboard"
-        android:layout_width="280dp"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Back To Dashboard"
         android:textColor="@color/change2"
         android:textStyle="bold"
+        android:layout_marginBottom="16dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.496"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.915" />
+        app:layout_constraintStart_toStartOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -48,7 +48,8 @@ public class EditPostActivity extends AppCompatActivity {
 
     // UI components
     private EditText etTitle, etDescription;
-    private Button btnAddLocation, btnAddTimeDate, btnChangeContactDetails, btnSave, btnAddColors, btnToManagePosts, btnAddMedia;
+    private Button btnAddLocation, btnAddTimeDate, btnChangeContactDetails, btnSave, btnAddColors, btnToManagePosts,
+            btnAddMedia;
     private LinearLayout linearLayoutImages;
     private TextView tvLocation, tvDateTime, tvColor;
 
@@ -112,7 +113,8 @@ public class EditPostActivity extends AppCompatActivity {
         loadPostDetails(postId, collectionName);
 
         // Set onClick listeners for the buttons
-        btnToManagePosts.setOnClickListener(view -> startActivity(new Intent(EditPostActivity.this, ManagePostActivity.class)));
+        btnToManagePosts
+                .setOnClickListener(view -> startActivity(new Intent(EditPostActivity.this, ManagePostActivity.class)));
         btnAddLocation.setOnClickListener(v -> openLocationPicker());
         btnAddTimeDate.setOnClickListener(v -> openDateTimePicker());
         btnChangeContactDetails.setOnClickListener(v -> changeContactDetails());
@@ -183,7 +185,10 @@ public class EditPostActivity extends AppCompatActivity {
                     Toast.makeText(EditPostActivity.this, "No contact details found.", Toast.LENGTH_SHORT).show();
                 }
             } else {
-                Toast.makeText(EditPostActivity.this, "Failed to retrieve contact details: " + task.getException().getMessage(), Toast.LENGTH_SHORT).show();
+                Exception eObj = task.getException();
+                String errorMsg = eObj != null ? eObj.getMessage() : "Unknown error occurred";
+                Toast.makeText(EditPostActivity.this, "Failed to retrieve contact details: " + errorMsg,
+                        Toast.LENGTH_SHORT).show();
             }
         });
     }
@@ -202,7 +207,10 @@ public class EditPostActivity extends AppCompatActivity {
                     Toast.makeText(EditPostActivity.this, "No contact details found.", Toast.LENGTH_SHORT).show();
                 }
             } else {
-                Toast.makeText(EditPostActivity.this, "Failed to retrieve contact details: " + task.getException().getMessage(), Toast.LENGTH_SHORT).show();
+                Exception eObj = task.getException();
+                String errorMsg = eObj != null ? eObj.getMessage() : "Unknown error occurred";
+                Toast.makeText(EditPostActivity.this, "Failed to retrieve contact details: " + errorMsg,
+                        Toast.LENGTH_SHORT).show();
             }
         });
     }
@@ -231,10 +239,12 @@ public class EditPostActivity extends AppCompatActivity {
             DocumentReference docRef = fStore.collection(collectionName).document(postId);
             docRef.update("contactDetails.email", newEmail, "contactDetails.phone", newPhone)
                     .addOnSuccessListener(aVoid -> {
-                        Toast.makeText(EditPostActivity.this, "Contact details updated successfully", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(EditPostActivity.this, "Contact details updated successfully",
+                                Toast.LENGTH_SHORT).show();
                     })
                     .addOnFailureListener(e -> {
-                        Toast.makeText(EditPostActivity.this, "Failed to update contact details", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(EditPostActivity.this, "Failed to update contact details", Toast.LENGTH_SHORT)
+                                .show();
                     });
 
             dialog.dismiss();
@@ -271,7 +281,7 @@ public class EditPostActivity extends AppCompatActivity {
     private void showColorSelectionMenu() {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setTitle("Select a Color");
-        String[] colors = {"Red", "Blue", "Green", "Yellow", "Black", "White", "Orange", "Purple", "Other"};
+        String[] colors = { "Red", "Blue", "Green", "Yellow", "Black", "White", "Orange", "Purple", "Other" };
         builder.setItems(colors, (dialog, which) -> {
             selectedColor = colors[which];
             tvColor.setText("Color: " + selectedColor);
@@ -306,17 +316,17 @@ public class EditPostActivity extends AppCompatActivity {
 
         DocumentReference docRef = fStore.collection(collectionName).document(postId);
         docRef.update(
-                        "title", title,
-                        "description", description,
-                        "location", selectedLocation,
-                        "dateTime", selectedDateTime,
-                        "color", selectedColor,
-                        "media", imageURLs,
-                        "contactDetails.email", contactDetails.get("email"),
-                        "contactDetails.phone", contactDetails.get("phone")
-                )
+                "title", title,
+                "description", description,
+                "location", selectedLocation,
+                "dateTime", selectedDateTime,
+                "color", selectedColor,
+                "media", imageURLs,
+                "contactDetails.email", contactDetails.get("email"),
+                "contactDetails.phone", contactDetails.get("phone"))
                 .addOnSuccessListener(aVoid -> {
-                    Toast.makeText(EditPostActivity.this, "Post details updated successfully", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(EditPostActivity.this, "Post details updated successfully", Toast.LENGTH_SHORT)
+                            .show();
                     startActivity(new Intent(EditPostActivity.this, ManagePostActivity.class));
                 })
                 .addOnFailureListener(e -> {
@@ -365,10 +375,13 @@ public class EditPostActivity extends AppCompatActivity {
                                 linearLayoutImages.addView(imageView);
                             }
 
-                            Toast.makeText(EditPostActivity.this, "Image uploaded successfully", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(EditPostActivity.this, "Image uploaded successfully", Toast.LENGTH_SHORT)
+                                    .show();
                         })
-                        .addOnFailureListener(e -> Toast.makeText(EditPostActivity.this, "Failed to get image URL", Toast.LENGTH_SHORT).show()))
-                .addOnFailureListener(e -> Toast.makeText(EditPostActivity.this, "Failed to upload image", Toast.LENGTH_SHORT).show());
+                        .addOnFailureListener(e -> Toast
+                                .makeText(EditPostActivity.this, "Failed to get image URL", Toast.LENGTH_SHORT).show()))
+                .addOnFailureListener(e -> Toast
+                        .makeText(EditPostActivity.this, "Failed to upload image", Toast.LENGTH_SHORT).show());
     }
 
     // Adapter class for LinearLayout to display images

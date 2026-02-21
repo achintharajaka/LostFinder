@@ -48,7 +48,8 @@ public class FoundItemActivity extends AppCompatActivity {
 
     // UI components
     private EditText etTitle, etDescription;
-    private Button btnAddImages, btnAddLocation, btnAddTimeDate, btnChangeContactDetails, postBtn, backToDashboard, btnAddColors;
+    private Button btnAddImages, btnAddLocation, btnAddTimeDate, btnChangeContactDetails, postBtn, backToDashboard,
+            btnAddColors;
     private LinearLayout linearLayoutImages;
     private TextView tvLocation, tvDateTime, tvColor;
 
@@ -96,9 +97,12 @@ public class FoundItemActivity extends AppCompatActivity {
         fStore = FirebaseFirestore.getInstance();
 
         // Set click listeners for buttons
-        settingsBtn.setOnClickListener(view -> startActivity(new Intent(FoundItemActivity.this, SettingsActivity.class)));
-        notificationsBtn.setOnClickListener(view -> startActivity(new Intent(FoundItemActivity.this, NotificationActivity.class)));
-        backToDashboard.setOnClickListener(view -> startActivity(new Intent(FoundItemActivity.this, DashboardActivity.class)));
+        settingsBtn
+                .setOnClickListener(view -> startActivity(new Intent(FoundItemActivity.this, SettingsActivity.class)));
+        notificationsBtn.setOnClickListener(
+                view -> startActivity(new Intent(FoundItemActivity.this, NotificationActivity.class)));
+        backToDashboard
+                .setOnClickListener(view -> startActivity(new Intent(FoundItemActivity.this, DashboardActivity.class)));
 
         btnAddImages.setOnClickListener(v -> openImagePicker());
         btnAddLocation.setOnClickListener(v -> openLocationPicker());
@@ -131,7 +135,9 @@ public class FoundItemActivity extends AppCompatActivity {
                     Toast.makeText(FoundItemActivity.this, "No contact details found.", Toast.LENGTH_SHORT).show();
                 }
             } else {
-                Toast.makeText(FoundItemActivity.this, "Failed to retrieve contact details: " + task.getException().getMessage(), Toast.LENGTH_SHORT).show();
+                Toast.makeText(FoundItemActivity.this,
+                        "Failed to retrieve contact details: " + task.getException().getMessage(), Toast.LENGTH_SHORT)
+                        .show();
             }
         });
     }
@@ -159,7 +165,7 @@ public class FoundItemActivity extends AppCompatActivity {
         }
     }
 
-    //Open gallery for select media
+    // Open gallery for select media
     private void openImagePicker() {
         Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
         intent.setType("image/*");
@@ -167,13 +173,13 @@ public class FoundItemActivity extends AppCompatActivity {
         startActivityForResult(Intent.createChooser(intent, "Select Pictures"), REQUEST_CODE_IMAGE);
     }
 
-    //Open maps to select location
+    // Open maps to select location
     private void openLocationPicker() {
         Intent intent = new Intent(FoundItemActivity.this, MapsActivity.class);
         startActivityForResult(intent, REQUEST_CODE_LOCATION);
     }
 
-    //Select date and time
+    // Select date and time
     private void openDateTimePicker() {
         Calendar calendar = Calendar.getInstance();
         DatePickerDialog datePickerDialog = new DatePickerDialog(this, (view, year, month, dayOfMonth) -> {
@@ -204,7 +210,9 @@ public class FoundItemActivity extends AppCompatActivity {
                     Toast.makeText(FoundItemActivity.this, "No contact details found.", Toast.LENGTH_SHORT).show();
                 }
             } else {
-                Toast.makeText(FoundItemActivity.this, "Failed to retrieve contact details: " + task.getException().getMessage(), Toast.LENGTH_SHORT).show();
+                Toast.makeText(FoundItemActivity.this,
+                        "Failed to retrieve contact details: " + task.getException().getMessage(), Toast.LENGTH_SHORT)
+                        .show();
             }
         });
     }
@@ -239,7 +247,7 @@ public class FoundItemActivity extends AppCompatActivity {
         alertDialog.show();
     }
 
-    //Select media
+    // Select media
     private void handleImageResult(Intent data) {
         if (data.getClipData() != null) {
             int count = data.getClipData().getItemCount();
@@ -255,7 +263,7 @@ public class FoundItemActivity extends AppCompatActivity {
         }
     }
 
-    //Select and view location details
+    // Select and view location details
     private void handleLocationResult(Intent data) {
         double latitude = data.getDoubleExtra("latitude", 0);
         double longitude = data.getDoubleExtra("longitude", 0);
@@ -264,13 +272,12 @@ public class FoundItemActivity extends AppCompatActivity {
         Toast.makeText(this, "Location selected: " + selectedLocation, Toast.LENGTH_SHORT).show();
     }
 
-    //View on a linear selected media on layout
+    // View on a linear selected media on layout
     private void addImageView(Uri uri) {
         ImageView imageView = new ImageView(this);
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT
-        );
+                LinearLayout.LayoutParams.WRAP_CONTENT);
         imageView.setLayoutParams(layoutParams);
         imageView.setImageURI(uri);
         imageView.setOnClickListener(v -> {
@@ -280,17 +287,18 @@ public class FoundItemActivity extends AppCompatActivity {
         linearLayoutImages.addView(imageView);
     }
 
-    //Store found items details in firebase
+    // Store found items details in firebase
     private void postFoundItem() {
         String title = etTitle.getText().toString().trim();
         String description = etDescription.getText().toString().trim();
 
-        if (title.isEmpty() || description.isEmpty() || mediaUriList.isEmpty() || selectedLocation == null || selectedDateTime == null) {
+        if (title.isEmpty() || description.isEmpty() || mediaUriList.isEmpty() || selectedLocation == null
+                || selectedDateTime == null) {
             Toast.makeText(this, "Please fill all the details", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        String postId = databaseReference.push().getKey(); //generates a unique ID
+        String postId = databaseReference.push().getKey(); // generates a unique ID
 
         if (postId == null) {
             Toast.makeText(this, "Failed to generate post ID", Toast.LENGTH_SHORT).show();
@@ -312,34 +320,40 @@ public class FoundItemActivity extends AppCompatActivity {
             if (task.isSuccessful()) {
                 uploadMediaFiles(postId);
             } else {
-                Toast.makeText(FoundItemActivity.this, "Failed to post item: " + task.getException().getMessage(), Toast.LENGTH_SHORT).show();
+                Exception eObj = task.getException();
+                String errorMsg = eObj != null ? eObj.getMessage() : "Unknown error occurred";
+                Toast.makeText(FoundItemActivity.this, "Failed to post item: " + errorMsg, Toast.LENGTH_SHORT).show();
             }
         });
     }
 
-    //Upload media files to firebase
+    // Upload media files to firebase
     private void uploadMediaFiles(String postId) {
         for (Uri uri : mediaUriList) {
             StorageReference fileRef = storageReference.child(postId).child(uri.getLastPathSegment());
-            fileRef.putFile(uri).addOnSuccessListener(taskSnapshot -> fileRef.getDownloadUrl().addOnSuccessListener(uri1 -> {
-                fStore.collection("foundItems").document(postId).update("media", FieldValue.arrayUnion(uri1.toString()))
-                        .addOnCompleteListener(task -> {
-                            if (task.isSuccessful()) {
-                                Log.d("Firebase", "Media URL added to Firestore: " + uri1.toString());
-                            } else {
-                                Log.e("Firebase", "Failed to add media URL: " + task.getException().getMessage());
-                            }
-                        });
-            })).addOnFailureListener(e -> Log.e("Firebase", "Failed to upload file: " + e.getMessage()));
+            fileRef.putFile(uri)
+                    .addOnSuccessListener(taskSnapshot -> fileRef.getDownloadUrl().addOnSuccessListener(uri1 -> {
+                        fStore.collection("foundItems").document(postId)
+                                .update("media", FieldValue.arrayUnion(uri1.toString()))
+                                .addOnCompleteListener(task -> {
+                                    if (task.isSuccessful()) {
+                                        Log.d("Firebase", "Media URL added to Firestore: " + uri1.toString());
+                                    } else {
+                                        Exception eObj = task.getException();
+                                        String errorMsg = eObj != null ? eObj.getMessage() : "Unknown error occurred";
+                                        Log.e("Firebase", "Failed to add media URL: " + errorMsg);
+                                    }
+                                });
+                    })).addOnFailureListener(e -> Log.e("Firebase", "Failed to upload file: " + e.getMessage()));
         }
 
         Toast.makeText(this, "Found item posted successfully", Toast.LENGTH_SHORT).show();
         finish();
     }
 
-    //Color selecting menu
+    // Color selecting menu
     private void showColorSelectionMenu() {
-        String[] colors = {"Red", "Blue", "Green", "Yellow", "Black", "White", "Orange", "Purple", "Other"};
+        String[] colors = { "Red", "Blue", "Green", "Yellow", "Black", "White", "Orange", "Purple", "Other" };
 
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setTitle("Select a Color");
@@ -352,4 +366,3 @@ public class FoundItemActivity extends AppCompatActivity {
         builder.show();
     }
 }
-

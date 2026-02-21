@@ -9,274 +9,239 @@
     android:background="@color/mainBg"
     tools:ignore="ExtraText">
 
-    <androidx.appcompat.widget.Toolbar
-        android:layout_width="match_parent"
-        android:layout_height="95dp"
+    <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
         android:background="@color/mainBg2"
+        android:elevation="4dp"
         app:title="Dashboard"
         app:titleTextColor="@color/AlwaysWhite"
-        app:titleMarginStart="30dp"
         android:theme="@style/Theme.AppCompat.DayNight.DarkActionBar"
         app:popupTheme="@style/Theme.AppCompat.DayNight"
-        app:layout_constraintTop_toTopOf="parent"/>
+        app:layout_constraintTop_toTopOf="parent">
 
-    <ImageView
-        android:id="@+id/notifications"
-        android:layout_width="30dp"
-        android:layout_height="30dp"
-        app:layout_constraintBottom_toBottomOf="@+id/toolbar"
-        app:layout_constraintEnd_toEndOf="@+id/toolbar"
-        app:layout_constraintHorizontal_bias="0.918"
-        app:layout_constraintStart_toStartOf="@+id/toolbar"
-        app:layout_constraintTop_toTopOf="@+id/toolbar"
-        app:layout_constraintVertical_bias="0.538"
-        app:srcCompat="@drawable/outline_notifications_24" />
+        <ImageView
+            android:id="@+id/help"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="end"
+            android:layout_marginEnd="16dp"
+            app:srcCompat="@drawable/outline_help_24"
+            app:tint="@color/AlwaysWhite" />
 
-    <ImageView
-        android:id="@+id/settings"
-        android:layout_width="30dp"
-        android:layout_height="30dp"
-        app:layout_constraintBottom_toBottomOf="@+id/toolbar"
-        app:layout_constraintEnd_toEndOf="@+id/toolbar"
-        app:layout_constraintHorizontal_bias="0.758"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/toolbar"
-        app:layout_constraintVertical_bias="0.538"
-        app:srcCompat="@drawable/outline_settings_24" />
+        <ImageView
+            android:id="@+id/settings"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="end"
+            android:layout_marginEnd="16dp"
+            app:srcCompat="@drawable/outline_settings_24"
+            app:tint="@color/AlwaysWhite" />
 
-    <ImageView
-        android:id="@+id/help"
-        android:layout_width="30dp"
-        android:layout_height="30dp"
-        app:layout_constraintBottom_toBottomOf="@+id/toolbar"
-        app:layout_constraintEnd_toEndOf="@+id/toolbar"
-        app:layout_constraintHorizontal_bias="0.578"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/toolbar"
-        app:layout_constraintVertical_bias="0.538"
-        app:srcCompat="@drawable/outline_help_24" />
+        <ImageView
+            android:id="@+id/notifications"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="end"
+            android:layout_marginEnd="16dp"
+            app:srcCompat="@drawable/outline_notifications_24"
+            app:tint="@color/AlwaysWhite" />
 
-
+    </com.google.android.material.appbar.MaterialToolbar>
 
     <ImageView
         android:id="@+id/dahsboardlogo"
-        android:layout_width="250dp"
-        android:layout_height="250dp"
+        android:layout_width="200dp"
+        android:layout_height="200dp"
+        android:layout_marginBottom="32dp"
+        android:alpha="0.2"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintHorizontal_bias="0.495"
-        app:layout_constraintVertical_bias="0.982"
         app:srcCompat="@drawable/png_main_logo_2" />
 
-
-    <FrameLayout
+    <com.google.android.material.card.MaterialCardView
         android:id="@+id/smartSearchLayout"
-        android:layout_width="250dp"
+        android:layout_width="0dp"
         android:layout_height="80dp"
-        android:layout_margin="5dp"
-        android:background="@drawable/bg_rounded_white"
+        android:layout_marginHorizontal="24dp"
+        android:layout_marginTop="32dp"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="6dp"
         android:clickable="true"
-        android:gravity="center"
-        android:orientation="vertical"
-        app:layout_constraintBottom_toBottomOf="parent"
+        android:focusable="true"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.498"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.19">
+        app:layout_constraintTop_toBottomOf="@+id/toolbar">
 
-        <RelativeLayout
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_gravity="center">
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="24dp">
 
             <ImageView
                 android:id="@+id/imageView"
-                android:layout_width="60dp"
-                android:layout_height="60dp"
-                android:layout_centerVertical="true"
-                android:layout_marginStart="20dp"
-                android:src="@drawable/lg_search"
-                />
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:src="@drawable/lg_search" />
 
             <TextView
                 android:id="@+id/textView"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_alignParentTop="true"
-                android:layout_alignParentStart="true"
-                android:layout_alignParentEnd="true"
-                android:layout_alignParentBottom="true"
-                android:layout_marginStart="100dp"
-                android:layout_marginLeft="39dp"
-                android:layout_marginTop="27dp"
-                android:layout_marginEnd="-32dp"
-                android:layout_marginBottom="33dp"
-                android:layout_toRightOf="@id/imageView"
+                android:layout_marginStart="24dp"
                 android:text="Smart Search"
-                android:textSize="18dp"
                 android:textColor="@color/change1"
+                android:textSize="20sp"
                 android:textStyle="bold" />
-        </RelativeLayout>
-    </FrameLayout>
-
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
 
     <GridLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_margin="5dp"
+        android:layout_marginTop="24dp"
         android:columnCount="2"
         android:rowCount="2"
-        app:layout_constraintBottom_toBottomOf="parent"
+        android:useDefaultMargins="true"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.494"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.500">
+        app:layout_constraintTop_toBottomOf="@+id/smartSearchLayout">
 
-        <FrameLayout
+        <com.google.android.material.card.MaterialCardView
             android:id="@+id/lostItemLayout"
             android:layout_width="150dp"
-            android:layout_height="130dp"
-            android:layout_margin="10dp"
-            android:background="@drawable/bg_rounded_white"
+            android:layout_height="140dp"
+            android:layout_margin="12dp"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="6dp"
             android:clickable="true"
-            android:gravity="center"
-            android:orientation="vertical">
+            android:focusable="true">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
+                android:layout_height="match_parent"
+                android:gravity="center"
                 android:orientation="vertical">
 
                 <ImageView
-                    android:layout_width="60dp"
-                    android:layout_height="60dp"
-                    android:layout_gravity="center_horizontal"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
                     android:src="@drawable/lg_lost_item" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="center_horizontal"
-                    android:text="Lost Item
-                    Report"
+                    android:layout_marginTop="12dp"
+                    android:text="Lost Item\nReport"
                     android:textAlignment="center"
-                    android:textSize="18dp"
                     android:textColor="@color/change1"
+                    android:textSize="16sp"
                     android:textStyle="bold" />
             </LinearLayout>
-        </FrameLayout>
+        </com.google.android.material.card.MaterialCardView>
 
-        <FrameLayout
+        <com.google.android.material.card.MaterialCardView
             android:id="@+id/foundItemLayout"
             android:layout_width="150dp"
-            android:layout_height="130dp"
-            android:layout_margin="10dp"
-            android:background="@drawable/bg_rounded_white"
+            android:layout_height="140dp"
+            android:layout_margin="12dp"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="6dp"
             android:clickable="true"
-            android:gravity="center"
-            android:orientation="vertical">
+            android:focusable="true">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
+                android:layout_height="match_parent"
+                android:gravity="center"
                 android:orientation="vertical">
 
                 <ImageView
-                    android:layout_width="60dp"
-                    android:layout_height="60dp"
-                    android:layout_gravity="center_horizontal"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
                     android:src="@drawable/lg_found_item" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="center_horizontal"
-                    android:text="Found Item
-                    Notify"
+                    android:layout_marginTop="12dp"
+                    android:text="Found Item\nNotify"
                     android:textAlignment="center"
-                    android:textSize="18dp"
                     android:textColor="@color/change1"
+                    android:textSize="16sp"
                     android:textStyle="bold" />
             </LinearLayout>
-        </FrameLayout>
+        </com.google.android.material.card.MaterialCardView>
 
-        <FrameLayout
+        <com.google.android.material.card.MaterialCardView
             android:id="@+id/postsLayout"
             android:layout_width="150dp"
-            android:layout_height="130dp"
-            android:layout_margin="10dp"
-            android:background="@drawable/bg_rounded_white"
+            android:layout_height="140dp"
+            android:layout_margin="12dp"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="6dp"
             android:clickable="true"
-            android:gravity="center"
-            android:orientation="vertical">
+            android:focusable="true">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
+                android:layout_height="match_parent"
+                android:gravity="center"
                 android:orientation="vertical">
 
                 <ImageView
-                    android:layout_width="60dp"
-                    android:layout_height="60dp"
-                    android:layout_gravity="center_horizontal"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
                     android:src="@drawable/lg_view_posts" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="12dp"
                     android:text="View Posts"
-                    android:textSize="18dp"
                     android:textColor="@color/change1"
+                    android:textSize="16sp"
                     android:textStyle="bold" />
             </LinearLayout>
-        </FrameLayout>
+        </com.google.android.material.card.MaterialCardView>
 
-        <FrameLayout
+        <com.google.android.material.card.MaterialCardView
             android:id="@+id/myPostsLayout"
             android:layout_width="150dp"
-            android:layout_height="130dp"
-            android:layout_margin="10dp"
-            android:background="@drawable/bg_rounded_white"
+            android:layout_height="140dp"
+            android:layout_margin="12dp"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="6dp"
             android:clickable="true"
-            android:gravity="center"
-            android:orientation="vertical">
+            android:focusable="true">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
+                android:layout_height="match_parent"
+                android:gravity="center"
                 android:orientation="vertical">
 
                 <ImageView
-                    android:layout_width="60dp"
-                    android:layout_height="60dp"
-                    android:layout_gravity="center_horizontal"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
                     android:src="@drawable/lg_manage_post" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="center_horizontal"
-                    android:text="Manage My
-                    Posts"
+                    android:layout_marginTop="12dp"
+                    android:text="Manage My\nPosts"
                     android:textAlignment="center"
-                    android:textSize="18dp"
                     android:textColor="@color/change1"
+                    android:textSize="16sp"
                     android:textStyle="bold" />
             </LinearLayout>
-        </FrameLayout>
-
+        </com.google.android.material.card.MaterialCardView>
 
     </GridLayout>
-
 
 </androidx.constraintlayout.widget.ConstraintLayout>

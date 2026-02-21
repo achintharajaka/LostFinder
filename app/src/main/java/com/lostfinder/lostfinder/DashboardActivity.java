@@ -6,6 +6,7 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.android.material.card.MaterialCardView;
 
 public class DashboardActivity extends AppCompatActivity {
 
@@ -18,19 +19,23 @@ public class DashboardActivity extends AppCompatActivity {
         ImageView settingsBtn = findViewById(R.id.settings);
         ImageView notificationsBtn = findViewById(R.id.notifications);
         ImageView helpBtn = findViewById(R.id.help);
-        FrameLayout smartSearch = findViewById(R.id.smartSearchLayout);
-        FrameLayout lostItem = findViewById(R.id.lostItemLayout);
-        FrameLayout foundItem = findViewById(R.id.foundItemLayout);
-        FrameLayout posts = findViewById(R.id.postsLayout);
-        FrameLayout myPosts = findViewById(R.id.myPostsLayout);
+        MaterialCardView smartSearch = findViewById(R.id.smartSearchLayout);
+        MaterialCardView lostItem = findViewById(R.id.lostItemLayout);
+        MaterialCardView foundItem = findViewById(R.id.foundItemLayout);
+        MaterialCardView posts = findViewById(R.id.postsLayout);
+        MaterialCardView myPosts = findViewById(R.id.myPostsLayout);
 
         // Set click listeners for buttons
-        settingsBtn.setOnClickListener(view -> startActivity(new Intent(DashboardActivity.this, SettingsActivity.class)));
-        notificationsBtn.setOnClickListener(view -> startActivity(new Intent(DashboardActivity.this, NotificationActivity.class)));
+        settingsBtn
+                .setOnClickListener(view -> startActivity(new Intent(DashboardActivity.this, SettingsActivity.class)));
+        notificationsBtn.setOnClickListener(
+                view -> startActivity(new Intent(DashboardActivity.this, NotificationActivity.class)));
         helpBtn.setOnClickListener(view -> startActivity(new Intent(DashboardActivity.this, HelpActivity.class)));
-        smartSearch.setOnClickListener(view -> startActivity(new Intent(DashboardActivity.this, SmartSearchActivity.class)));
+        smartSearch.setOnClickListener(
+                view -> startActivity(new Intent(DashboardActivity.this, SmartSearchActivity.class)));
         lostItem.setOnClickListener(view -> startActivity(new Intent(DashboardActivity.this, LostItemActivity.class)));
-        foundItem.setOnClickListener(view -> startActivity(new Intent(DashboardActivity.this, FoundItemActivity.class)));
+        foundItem
+                .setOnClickListener(view -> startActivity(new Intent(DashboardActivity.this, FoundItemActivity.class)));
         posts.setOnClickListener(view -> startActivity(new Intent(DashboardActivity.this, ViewPostActivity.class)));
         myPosts.setOnClickListener(view -> startActivity(new Intent(DashboardActivity.this, ManagePostActivity.class)));
     }

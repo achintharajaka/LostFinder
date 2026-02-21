@@ -5,8 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".LoginActivity"
-    android:background="@color/mainBg"
-    >
+    android:background="@color/mainBg">
 
     <TextView
         android:id="@+id/welcome_text2"
@@ -47,74 +46,69 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/logo1"
-        app:layout_constraintVertical_bias="0.062" />
+        app:layout_constraintVertical_bias="0.04" />
 
-    <EditText
-        android:background="@drawable/bg_rounded_edit_text"
-        android:id="@+id/mEmail"
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/emailInputLayout"
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
         android:layout_width="330dp"
-        android:layout_height="48dp"
-        android:hint="        Enter E-mail address"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
-        android:textColorHint="#808080"
-        android:textColor="@color/txt"
-        android:inputType="textEmailAddress"
-        android:drawableLeft="@drawable/png_user"
+        android:layout_height="wrap_content"
+        android:hint="Enter E-mail address"
+        app:startIconDrawable="@drawable/png_user"
+        app:boxStrokeColor="@color/change2"
+        app:hintTextColor="@color/change2"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.493"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/logo1"
-        app:layout_constraintVertical_bias="0.18" />
+        app:layout_constraintVertical_bias="0.18">
 
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/mEmail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textEmailAddress"
+            android:textColor="@color/txt" />
+    </com.google.android.material.textfield.TextInputLayout>
 
-    <EditText
-        android:background="@drawable/bg_rounded_edit_text"
-        android:id="@+id/mPassword"
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/passwordInputLayout"
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
         android:layout_width="330dp"
-        android:layout_height="48dp"
-        android:hint="        Enter Password"
-        android:drawableLeft="@drawable/png_key"
-        android:inputType="textPassword"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
-        android:textColorHint="#808080"
-        android:textColor="@color/txt"
+        android:layout_height="wrap_content"
+        android:hint="Enter Password"
+        app:startIconDrawable="@drawable/png_key"
+        app:endIconMode="password_toggle"
+        app:boxStrokeColor="@color/change2"
+        app:hintTextColor="@color/change2"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.493"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/logo1"
-        app:layout_constraintVertical_bias="0.391" />
+        app:layout_constraintTop_toBottomOf="@+id/emailInputLayout"
+        app:layout_constraintVertical_bias="0.05">
 
-    <ImageView
-        android:id="@+id/eyeLogo3"
-        android:layout_width="20dp"
-        android:layout_height="20dp"
-        android:alpha="0.5"
-        app:layout_constraintBottom_toBottomOf="@+id/mPassword"
-        app:layout_constraintEnd_toEndOf="@+id/mPassword"
-        app:layout_constraintHorizontal_bias="0.92"
-        app:layout_constraintStart_toStartOf="@+id/mPassword"
-        app:layout_constraintTop_toTopOf="@+id/mPassword"
-        app:layout_constraintVertical_bias="0.531"
-        app:srcCompat="@drawable/png_eye" />
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/mPassword"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textPassword"
+            android:textColor="@color/txt" />
+    </com.google.android.material.textfield.TextInputLayout>
 
-    <Button
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/logInBtn"
-        android:layout_width="wrap_content"
+        android:layout_width="200dp"
         android:layout_height="wrap_content"
         android:backgroundTint="@color/change2"
         android:text="Sign In"
         android:textColor="@color/change1"
         android:textStyle="bold"
+        app:cornerRadius="8dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.873"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/mPassword"
-        app:layout_constraintVertical_bias="0.068" />
+        app:layout_constraintTop_toBottomOf="@+id/passwordInputLayout"
+        app:layout_constraintVertical_bias="0.1" />
 
     <TextView
         android:id="@+id/forgotpw_txt"
@@ -124,60 +118,50 @@
         android:fontFamily="sans-serif-medium"
         android:text="Forgot Password? Click Here"
         android:textColor="#FFE4660C"
-        android:textSize="6pt"
         android:textStyle="bold|italic"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.17"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/mPassword"
-        app:layout_constraintVertical_bias="0.131" />
+        app:layout_constraintTop_toBottomOf="@+id/logInBtn"
+        app:layout_constraintVertical_bias="0.05" />
 
     <ProgressBar
         android:id="@+id/mProgressBar2"
         style="?android:attr/progressBarStyle"
-        android:layout_width="28dp"
-        android:layout_height="29dp"
-        android:layout_marginBottom="16dp"
-        android:outlineAmbientShadowColor="@color/mainBg2"
-        android:outlineSpotShadowColor="@color/change2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:visibility="invisible"
-        app:layout_constraintBottom_toTopOf="@+id/fpw_txt_2"
+        android:elevation="4dp"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.498"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/logInBtn"
-        app:layout_constraintVertical_bias="0.653" />
+        app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
         android:id="@+id/fpw_txt_2"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="84dp"
+        android:layout_marginBottom="16dp"
         android:fontFamily="sans-serif-medium"
         android:text="No Account?"
         android:textColor="@color/change2"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/signUpBtn1"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.112"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/forgotpw_txt"
-        app:layout_constraintVertical_bias="1.0" />
+        app:layout_constraintStart_toStartOf="parent" />
 
-    <Button
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/signUpBtn1"
+        style="@style/Widget.Material3.Button.OutlinedButton"
         android:layout_width="280dp"
         android:layout_height="wrap_content"
-        android:backgroundTint="@color/change2"
+        android:layout_marginBottom="32dp"
         android:text="Sign Up"
-        android:textColor="@color/change1"
+        android:textColor="@color/change2"
         android:textStyle="bold"
+        app:strokeColor="@color/change2"
+        app:cornerRadius="8dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.496"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/fpw_txt_2"
-        app:layout_constraintVertical_bias="0.25" />
-
+        app:layout_constraintStart_toStartOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
