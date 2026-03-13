@@ -59,7 +59,6 @@ public class LoginActivity extends AppCompatActivity {
         signUpBtn.setOnClickListener(view -> startActivity(new Intent(LoginActivity.this, SignupActivity.class)));
 
         // Click listener for forgot password text to navigate to forgot password
-        // activity
         forgotPw.setOnClickListener(
                 view -> startActivity(new Intent(LoginActivity.this, ForgotPasswordActivity.class)));
 
