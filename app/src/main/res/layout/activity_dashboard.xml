@@ -69,6 +69,7 @@
         android:layout_marginTop="32dp"
         app:cardCornerRadius="16dp"
         app:cardElevation="6dp"
+        app:cardBackgroundColor="@color/change2"
         android:clickable="true"
         android:focusable="true"
         app:layout_constraintEnd_toEndOf="parent"
@@ -86,6 +87,7 @@
                 android:id="@+id/imageView"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
+                app:tint="@color/change1"
                 android:src="@drawable/lg_search" />
 
             <TextView
@@ -118,6 +120,7 @@
             android:layout_margin="12dp"
             app:cardCornerRadius="16dp"
             app:cardElevation="6dp"
+            app:cardBackgroundColor="@color/change2"
             android:clickable="true"
             android:focusable="true">
 
@@ -130,6 +133,7 @@
                 <ImageView
                     android:layout_width="56dp"
                     android:layout_height="56dp"
+                    app:tint="@color/change1"
                     android:src="@drawable/lg_lost_item" />
 
                 <TextView
@@ -151,6 +155,7 @@
             android:layout_margin="12dp"
             app:cardCornerRadius="16dp"
             app:cardElevation="6dp"
+            app:cardBackgroundColor="@color/change2"
             android:clickable="true"
             android:focusable="true">
 
@@ -163,6 +168,7 @@
                 <ImageView
                     android:layout_width="56dp"
                     android:layout_height="56dp"
+                    app:tint="@color/change1"
                     android:src="@drawable/lg_found_item" />
 
                 <TextView
@@ -184,6 +190,7 @@
             android:layout_margin="12dp"
             app:cardCornerRadius="16dp"
             app:cardElevation="6dp"
+            app:cardBackgroundColor="@color/change2"
             android:clickable="true"
             android:focusable="true">
 
@@ -196,6 +203,7 @@
                 <ImageView
                     android:layout_width="56dp"
                     android:layout_height="56dp"
+                    app:tint="@color/change1"
                     android:src="@drawable/lg_view_posts" />
 
                 <TextView
@@ -216,6 +224,7 @@
             android:layout_margin="12dp"
             app:cardCornerRadius="16dp"
             app:cardElevation="6dp"
+            app:cardBackgroundColor="@color/change2"
             android:clickable="true"
             android:focusable="true">
 
@@ -228,6 +237,7 @@
                 <ImageView
                     android:layout_width="56dp"
                     android:layout_height="56dp"
+                    app:tint="@color/change1"
                     android:src="@drawable/lg_manage_post" />
 
                 <TextView
