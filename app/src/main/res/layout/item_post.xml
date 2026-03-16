@@ -41,7 +41,6 @@
         android:autoLink="web"
         android:clickable="true"
         android:fontFamily="sans-serif"
-        android:onClick="openMapForLocation"
         android:text="Location (Click to Get Directions): "
         android:textColor="#039BE5"
         android:textSize="14sp"
